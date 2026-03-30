@@ -16,13 +16,20 @@ public class CalculatorApp extends Application {
     public void start(Stage primaryStage) {
  
         // Step 1: Create TextFields for input
-        
+         TextField input1 = new TextField();
+        input1.setPromptText("Enter first number");
+        TextField input2 = new TextField();
+        input2.setPromptText("Enter second number");
  
         // Step 2: Create Buttons for operations
-        
+        Button addButton = new Button("+");
+        Button subtractButton = new Button("-");
+        Button multiplyButton = new Button("*");
+        Button divideButton = new Button("/");
  
         // Step 3: Create Label for result
-       
+        Label resultLabel = new Label("Result will appear here");
+ 
         // Step 4: HBox for buttons
        
         // Step 5: VBox main layout
