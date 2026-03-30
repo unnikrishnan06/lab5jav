@@ -31,11 +31,58 @@ public class CalculatorApp extends Application {
         Label resultLabel = new Label("Result will appear here");
  
         // Step 4: HBox for buttons
-       
+        HBox buttonBox = new HBox(10);
+        buttonBox.getChildren().addAll(addButton, subtractButton, multiplyButton, divideButton);
         // Step 5: VBox main layout
-       
+        VBox root = new VBox(10);
+        root.getChildren().addAll(input1, input2, buttonBox, resultLabel);
         // Step 6: Event handling for buttons
-       
+          addButton.setOnAction(e -> {
+            try {
+                double num1 = Double.parseDouble(input1.getText());
+                double num2 = Double.parseDouble(input2.getText());
+                double result = num1 + num2;
+                resultLabel.setText("Result: " + result);
+            } catch (Exception ex) {
+                resultLabel.setText("Invalid input");
+            }
+        });
+
+        subtractButton.setOnAction(e -> {
+            try {
+                double num1 = Double.parseDouble(input1.getText());
+                double num2 = Double.parseDouble(input2.getText());
+                double result = num1 - num2;
+                resultLabel.setText("Result: " + result);
+            } catch (Exception ex) {
+                resultLabel.setText("Invalid input");
+            }
+        });
+         multiplyButton.setOnAction(e -> {
+            try {
+                double num1 = Double.parseDouble(input1.getText());
+                double num2 = Double.parseDouble(input2.getText());
+                double result = num1 * num2;
+                resultLabel.setText("Result: " + result);
+            } catch (Exception ex) {
+                resultLabel.setText("Invalid input");
+            }
+        });
+
+        divideButton.setOnAction(e -> {
+            try {
+                double num1 = Double.parseDouble(input1.getText());
+                double num2 = Double.parseDouble(input2.getText());
+                if (num2 == 0) {
+                    resultLabel.setText("Error: Division by zero");
+                } else {
+                    double result = num1 / num2;
+                    resultLabel.setText("Result: " + result);
+                }
+            } catch (Exception ex) {
+                resultLabel.setText("Invalid input");
+            }
+        });       
         // Step 7: Create scene and show stage
        
     }
